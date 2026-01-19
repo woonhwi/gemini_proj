@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go-Stop Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Go-Stop</h1>
+    <div id="game-container">
+        <!-- 상대방 (AI) 영역 -->
+        <div id="opponent-area" class="player-area">
+            <h2>상대방</h2>
+            <div class="captured-cards" id="opponent-captured">
+                <div class="score-summary">
+                    <div class="captured-gwang">광: 0</div>
+                    <div class="captured-tti">띠: 0</div>
+                    <div class="captured-pi">피: 0</div>
+                    <div class="captured-yeol">열: 0</div>
+                </div>
+                <div class="captured-cards-display" id="opponent-captured-display">
+                    <div id="opponent-gwang-cards" class="captured-group"></div>
+                    <div id="opponent-yeol-cards" class="captured-group"></div>
+                    <div id="opponent-tti-cards" class="captured-group"></div>
+                    <div id="opponent-pi-cards" class="captured-group"></div>
+                </div>
+            </div>
+
+            <!-- 중앙 필드 영역 -->
+            <div id="field-area">
+            <div class="deck-area">
+                <div id="deck" class="card back"></div>
+                <div id="drawn-card-stage"></div>
+                <div id="discard-pile"></div>
+            </div>
+            <div id="field" class="hand">
+                <!-- 바닥에 깔린 패 -->
+            </div>
+        </div>
+
+        <!-- 플레이어 영역 -->
+        <div id="player-area" class="player-area">
+            <h2>플레이어</h2>
+            <div class="captured-cards" id="player-captured">
+                <div class="score-summary">
+                    <div class="captured-gwang">광: 0</div>
+                    <div class="captured-tti">띠: 0</div>
+                    <div class="captured-pi">피: 0</div>
+                    <div class="captured-yeol">열: 0</div>
+                </div>
+                <div class="captured-cards-display" id="player-captured-display">
+                    <div id="player-gwang-cards" class="captured-group"></div>
+                    <div id="player-yeol-cards" class="captured-group"></div>
+                    <div id="player-tti-cards" class="captured-group"></div>
+                    <div id="player-pi-cards" class="captured-group"></div>
+                </div>
+            </div>
+            <div class="hand" id="player-hand">
+                <!-- 플레이어 패 -->
+            </div>
+        </div>
+
+        <!-- 게임 메시지 및 컨트롤 영역 -->
+        <div id="game-controls">
+            <p id="message-box">게임 시작!</p>
+            <button id="go-btn" class="hidden">Go</button>
+            <button id="stop-btn" class="hidden">Stop</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

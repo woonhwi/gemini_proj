@@ -1,0 +1,12 @@
+directories:
+  output: dist
+  buildResources: build
+productName: 날짜별 메모장
+appId: com.example.memopad
+win:
+  target: nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+files: []
+electronVersion: 40.0.0

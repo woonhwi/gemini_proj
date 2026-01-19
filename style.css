@@ -1,0 +1,137 @@
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* 상단 정렬 */
+    min-height: 100vh;
+    padding-top: 2rem; /* 상단 여백 추가 */
+}
+
+.app-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 600px; /* 너비 확장 */
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+/* Calendar Container */
+.calendar-container {
+    margin-bottom: 2rem;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.calendar-header button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.calendar-header button:hover {
+    background-color: #0056b3;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.day-name {
+    font-weight: bold;
+    text-align: center;
+    padding: 0.5rem;
+}
+
+.date-cell {
+    text-align: center;
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 4px;
+    position: relative;
+}
+
+.date-cell:hover {
+    background-color: #f0f0f0;
+}
+
+.date-cell.today {
+    background-color: #007bff;
+    color: white;
+}
+
+.date-cell.has-memo {
+    background-color: #dc3545; /* Red background for dates with memos */
+    color: white; /* White text for better contrast */
+}
+
+.date-cell.has-memo:hover {
+    background-color: #c82333; /* Darker red on hover */
+}
+
+/* Memo Container */
+.memo-container {
+    display: none; /* 기본적으로 숨김 */
+    background-color: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+#memo-textarea {
+    width: 100%;
+    height: 100px;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    resize: vertical;
+    margin-bottom: 1rem;
+}
+
+.memo-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.memo-buttons button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#save-memo {
+    background-color: #28a745;
+    color: white;
+}
+#save-memo:hover { background-color: #218838; }
+
+#delete-memo {
+    background-color: #dc3545;
+    color: white;
+}
+#delete-memo:hover { background-color: #c82333; }
+
+#close-memo {
+    background-color: #6c757d;
+    color: white;
+}
+#close-memo:hover { background-color: #5a6268; }

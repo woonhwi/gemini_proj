@@ -1,0 +1,232 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #333;
+    color: #eee;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #ffd700;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 1000px;
+    background-color: #222;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.player-area {
+    background-color: #444;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #555;
+}
+
+#opponent-area {
+    text-align: center;
+}
+
+#player-area {
+    text-align: center;
+}
+
+#field-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    min-height: 200px; /* Adjust as needed */
+}
+
+.deck-area {
+    display: flex;
+    gap: 10px;
+    align-items: center; /* Align items vertically */
+    margin-bottom: 10px;
+}
+
+#drawn-card-stage {
+    width: 75px;
+    height: 105px;
+    border: 1px dashed #777; /* Add a dashed border to show the area */
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #bbb;
+    font-size: 0.8em;
+    text-align: center;
+    background-color: transparent; /* Ensure background is transparent if card has image */
+}
+
+#drawn-card-stage .drawn-card-label {
+    position: absolute;
+    top: -20px;
+    font-size: 0.9em;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.highlight {
+    animation: card-highlight 1s;
+    box-shadow: 0 0 20px 10px #ffd700; /* Add a prominent glow */
+}
+
+@keyframes card-highlight {
+    0% { box-shadow: 0 0 0 0 rgba(255,215,0,0.4); }
+    50% { box-shadow: 0 0 20px 10px rgba(255,215,0,0.8); }
+    100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.4); }
+}
+
+#deck, .card {
+    width: 70px;
+    height: 100px;
+    border: 1px solid #777;
+    border-radius: 5px;
+    background-color: #666;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8em;
+    color: white;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    transition: transform 0.1s ease-in-out;
+    background-size: cover;
+    background-position: center;
+}
+
+.card.back {
+    background-color: #666; /* Use background-color for card back */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.hand {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    min-height: 110px; /* Ensure space even when empty */
+}
+
+.captured-cards {
+    display: flex;
+    flex-direction: column; /* Changed to column to stack score and cards */
+    align-items: center;
+    gap: 10px; /* Space between score summary and captured cards */
+    margin-top: 10px;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.score-summary {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.score-summary div {
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: #555;
+}
+
+.captured-cards-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-height: 100px; /* Ensure space for captured cards */
+    border: 1px solid #777;
+    border-radius: 5px;
+    padding: 5px;
+    background-color: #3a3a3a;
+    width: 90%; /* Adjust as needed */
+    justify-content: center;
+    flex-direction: column; /* Stack groups vertically */
+}
+
+.captured-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    min-height: 25px; /* Minimum height for each group */
+    background-color: #444; /* Slightly different background for groups */
+    border-radius: 3px;
+    padding: 2px;
+    align-items: center;
+    justify-content: flex-start; /* Align cards to the start of the group */
+}
+
+/* Matching card hint animation */
+.match-hint {
+    border: 2px solid #00ff7f; /* Green border for hint */
+    animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+    0% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 255, 127, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0); }
+}
+
+
+#message-box {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+#game-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#game-controls button {
+    padding: 10px 20px;
+    font-size: 1em;
+    font-weight: bold;
+    color: white;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#game-controls button:hover {
+    background-color: #0056b3;
+}
+
+#restart-btn {
+    background-color: #28a745; /* Green color */
+}
+
+#restart-btn:hover {
+    background-color: #218838;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Specific card styles (will be set by JS) */
+.card[data-card-id] {
+    background-image: var(--card-image);
+}
